@@ -92,19 +92,24 @@
 
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-1.5 p-1.5 rounded-xl glass-card mb-6 overflow-x-auto no-scrollbar" aria-label="Guide Sections">
-      <button type="button" data-tab="briefing" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition">
+      <button type="button" data-tab="briefing" class="tab-btn flex-1 min-w-[108px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition">
         <i data-lucide="book-open" class="w-4 h-4"></i>
         <span>Briefing</span>
       </button>
-      <button type="button" data-tab="characters" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition">
+      <button type="button" data-tab="characters" class="tab-btn flex-1 min-w-[116px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition">
         <i data-lucide="users" class="w-4 h-4"></i>
         <span>Characters</span>
       </button>
-      <button type="button" data-tab="faq" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition">
+      <button type="button" data-tab="solo" class="tab-btn flex-1 min-w-[126px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition">
+        <i data-lucide="film" class="w-4 h-4"></i>
+        <span>Solo Picks</span>
+        <span id="soloSafeBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300">6</span>
+      </button>
+      <button type="button" data-tab="faq" class="tab-btn flex-1 min-w-[116px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition">
         <i data-lucide="help-circle" class="w-4 h-4"></i>
         <span>Nina's FAQ</span>
       </button>
-      <button type="button" data-tab="schedule" class="tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition">
+      <button type="button" data-tab="schedule" class="tab-btn flex-1 min-w-[112px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition">
         <i data-lucide="calendar-check" class="w-4 h-4"></i>
         <span>Watchlist</span>
       </button>
@@ -835,19 +840,212 @@
     ];
 
     const WATCHLIST = [
-      { id: "ff", title: "The Fantastic Four: First Steps (2025)", day: "Completed", mins: 115, core: true, stageUnlock: 0, note: "Already watched. Direct link to Doctor Doom." },
-      { id: "im1", title: "Iron Man (2008)", day: "Completed", mins: 126, core: true, stageUnlock: 0, note: "Already watched. Nina loved it!" },
-      { id: "av1", title: "The Avengers (2012)", day: "Sun, Dec 20", mins: 143, core: true, stageUnlock: 1, note: "2h 23m. Original 6 assemble + Loki debut." },
-      { id: "av2", title: "Avengers: Age of Ultron (2015)", day: "Mon, Dec 21", mins: 141, core: true, stageUnlock: 2, note: "2h 21m. Wanda, Vision, Mind Stone." },
-      { id: "av3", title: "Avengers: Infinity War (2018)", day: "Tue, Dec 22", mins: 149, core: true, stageUnlock: 3, note: "2h 29m. Thanos's crusade + the Snap." },
-      { id: "av4", title: "Avengers: Endgame: Encore (2026 Disney+)", day: "Wed, Dec 23", mins: 183, core: true, stageUnlock: 4, note: "3h 03m. Stream the Encore cut for new Doomsday scenes." },
-      { id: "loki1a", title: "Loki Season 1, Episodes 1 to 3", day: "Fri, Dec 25", mins: 125, core: true, stageUnlock: null, note: "~2h 05m without credits (Christmas Eve stays open as buffer)." },
-      { id: "loki1b", title: "Loki Season 1, Episodes 4 to 6", day: "Sat, Dec 26", mins: 121, core: true, stageUnlock: null, note: "~2h 01m without credits. Multiverse breaks open." },
-      { id: "loki2a", title: "Loki Season 2, Episodes 1 to 3", day: "Sun, Dec 27", mins: 128, core: true, stageUnlock: null, note: "~2h 08m without credits. Time-slipping fallout." },
-      { id: "loki2b", title: "Loki Season 2, Episodes 4 to 6", day: "Mon, Dec 28", mins: 129, core: true, stageUnlock: 5, note: "~2h 09m without credits. Unlocks Doomsday Ready!" },
-      { id: "tb", title: "Thunderbolts* (2025)", day: "Optional Bonus", mins: 127, core: false, stageUnlock: null, note: "2h 07m. Best bonus pick for New Avengers context." },
-      { id: "xmen", title: "X-Men (2000)", day: "Optional Bonus", mins: 104, core: false, stageUnlock: null, note: "1h 44m. Fastest intro to the classic mutant cast." },
-      { id: "cw", title: "Captain America: Civil War (2016)", day: "Optional Bonus", mins: 147, core: false, stageUnlock: null, note: "2h 27m. Optional bridge between Age of Ultron and Infinity War." }
+      { id: "ff", title: "The Fantastic Four: First Steps (2025)", day: "Completed", mins: 115, core: true, stageUnlock: 0, poster: "images/posters/ff.jpg", note: "Already watched. Direct link to Doctor Doom." },
+      { id: "im1", title: "Iron Man (2008)", day: "Completed", mins: 126, core: true, stageUnlock: 0, poster: "images/posters/im1.jpg", note: "Already watched. Nina loved it!" },
+      { id: "av1", title: "The Avengers (2012)", day: "Sun, Dec 20", mins: 143, core: true, stageUnlock: 1, poster: "images/posters/av1.jpg", note: "2h 23m. Original 6 assemble + Loki debut." },
+      { id: "av2", title: "Avengers: Age of Ultron (2015)", day: "Mon, Dec 21", mins: 141, core: true, stageUnlock: 2, poster: "images/posters/av2.jpg", note: "2h 21m. Wanda, Vision, Mind Stone." },
+      { id: "av3", title: "Avengers: Infinity War (2018)", day: "Tue, Dec 22", mins: 149, core: true, stageUnlock: 3, poster: "images/posters/av3.jpg", note: "2h 29m. Thanos's crusade + the Snap." },
+      { id: "av4", title: "Avengers: Endgame: Encore (2026 Disney+)", day: "Wed, Dec 23", mins: 183, core: true, stageUnlock: 4, poster: "images/posters/av4.jpg", note: "3h 03m. Stream the Encore cut for new Doomsday scenes." },
+      { id: "loki1a", title: "Loki Season 1, Episodes 1 to 3", day: "Fri, Dec 25", mins: 125, core: true, stageUnlock: null, poster: "images/posters/loki1.jpg", note: "~2h 05m without credits (Christmas Eve stays open as buffer)." },
+      { id: "loki1b", title: "Loki Season 1, Episodes 4 to 6", day: "Sat, Dec 26", mins: 121, core: true, stageUnlock: null, poster: "images/posters/loki1.jpg", note: "~2h 01m without credits. Multiverse breaks open." },
+      { id: "loki2a", title: "Loki Season 2, Episodes 1 to 3", day: "Sun, Dec 27", mins: 128, core: true, stageUnlock: null, poster: "images/posters/loki2.jpg", note: "~2h 08m without credits. Time-slipping fallout." },
+      { id: "loki2b", title: "Loki Season 2, Episodes 4 to 6", day: "Mon, Dec 28", mins: 129, core: true, stageUnlock: 5, poster: "images/posters/loki2.jpg", note: "~2h 09m without credits. Unlocks Doomsday Ready!" }
+    ];
+
+    const SOLO_STAGE_GROUPS = [
+      { stage: 0, title: "Safe Right Now — Zero Future Spoilers", subtitle: "Put any of these on anytime before watching The Avengers." },
+      { stage: 1, title: "Safe After The Avengers (Stage 1)", subtitle: "Great follow-ups once you've seen the Battle of New York." },
+      { stage: 2, title: "Safe After Age of Ultron (Stage 2)", subtitle: "Fan favorites and crucial bridges before Infinity War." },
+      { stage: 3, title: "Safe After Infinity War (Stage 3)", subtitle: "Direct setups for Endgame (both have post-credits tied to Infinity War)." },
+      { stage: 4, title: "Safe After Endgame: Encore (Stage 4)", subtitle: "Multiverse Saga highlights and biggest Doomsday tie-ins." }
+    ];
+
+    const SOLO_PICKS = [
+      // Stage 0 — Safe Right Now
+      {
+        id: "cap1",
+        title: "Captain America: The First Avenger (2011)",
+        mins: 124,
+        safeAfterStage: 0,
+        tag: "Origin Story",
+        tagTone: "sky",
+        poster: "images/posters/cap1.jpg",
+        whyWatch: "Steve Rogers's WWII origin, his friendship with Bucky, and how the glowing blue Tesseract ended up in S.H.I.E.L.D.'s hands. Completely spoiler-free for The Avengers."
+      },
+      {
+        id: "thor1",
+        title: "Thor (2011)",
+        mins: 115,
+        safeAfterStage: 0,
+        tag: "Origin Story",
+        tagTone: "sky",
+        poster: "images/posters/thor1.jpg",
+        whyWatch: "Meet Thor, Loki, and Asgard before they collide on Earth. Makes Loki's rivalry with Thor hit way harder in The Avengers."
+      },
+      {
+        id: "im2",
+        title: "Iron Man 2 (2010)",
+        mins: 124,
+        safeAfterStage: 0,
+        tag: "Loved Iron Man",
+        tagTone: "amber",
+        poster: "images/posters/im2.jpg",
+        whyWatch: "Direct follow-up to Iron Man (2008) that introduces Black Widow (Natasha Romanoff) and upgrades Rhodey into War Machine."
+      },
+      {
+        id: "gotg1",
+        title: "Guardians of the Galaxy (2014)",
+        mins: 121,
+        safeAfterStage: 0,
+        tag: "Fan Favorite",
+        tagTone: "purple",
+        poster: "images/posters/gotg1.jpg",
+        whyWatch: "Hilarious, standalone cosmic heist with an all-time soundtrack. Introduces Star-Lord, Gamora, Rocket, Groot, Drax, and the Infinity Stones with zero Avengers spoilers."
+      },
+      {
+        id: "ds1",
+        title: "Doctor Strange (2016)",
+        mins: 115,
+        safeAfterStage: 0,
+        tag: "Magic & Time",
+        tagTone: "amber",
+        poster: "images/posters/ds1.jpg",
+        whyWatch: "Standalone mind-bending origin story introducing Stephen Strange, Wong, and the mystic arts. Safe to watch anytime."
+      },
+      {
+        id: "xmen",
+        title: "X-Men (2000)",
+        mins: 104,
+        safeAfterStage: 0,
+        tag: "Doomsday Tie-In",
+        tagTone: "emerald",
+        poster: "images/posters/xmen.jpg",
+        whyWatch: "Totally separate universe with zero MCU spoilers. Fastest intro to the classic mutant cast (Professor X, Magneto, Wolverine, Cyclops, Mystique) crossing over in Doomsday."
+      },
+      // Stage 1 — Safe After The Avengers
+      {
+        id: "ws",
+        title: "Captain America: The Winter Soldier (2014)",
+        mins: 136,
+        safeAfterStage: 1,
+        tag: "Fan Favorite",
+        tagTone: "purple",
+        poster: "images/posters/ws.jpg",
+        whyWatch: "Widely considered one of the best MCU movies ever — a slick spy thriller introducing Sam Wilson (Falcon) and explaining what happens to S.H.I.E.L.D."
+      },
+      {
+        id: "im3",
+        title: "Iron Man 3 (2013)",
+        mins: 130,
+        safeAfterStage: 1,
+        tag: "Tony's Arc",
+        tagTone: "amber",
+        poster: "images/posters/im3.jpg",
+        whyWatch: "Picks up right after New York, following Tony Stark dealing with anxiety and why he becomes obsessed with protecting Earth. Fun Christmas setting too!"
+      },
+      // Stage 2 — Safe After Age of Ultron
+      {
+        id: "cw",
+        title: "Captain America: Civil War (2016)",
+        mins: 147,
+        safeAfterStage: 2,
+        tag: "Crucial Bridge",
+        tagTone: "rose",
+        poster: "images/posters/cw.jpg",
+        whyWatch: "Practically 'Avengers 2.5' — explains why Tony and Steve split up before Infinity War, and debuts both Tom Holland's Spider-Man and Black Panther."
+      },
+      {
+        id: "rag",
+        title: "Thor: Ragnarok (2017)",
+        mins: 130,
+        safeAfterStage: 2,
+        tag: "Fan Favorite",
+        tagTone: "purple",
+        poster: "images/posters/rag.jpg",
+        whyWatch: "Hilarious cosmic buddy adventure starring Thor, Hulk, and Loki. Leads literally seconds into the opening scene of Infinity War."
+      },
+      {
+        id: "smh",
+        title: "Spider-Man: Homecoming (2017)",
+        mins: 133,
+        safeAfterStage: 2,
+        tag: "Fan Favorite",
+        tagTone: "purple",
+        poster: "images/posters/smh.jpg",
+        whyWatch: "Breezy, funny high-school adventure showcasing Tony Stark mentoring young Peter Parker. Best right after Civil War (or anytime after Age of Ultron)."
+      },
+      {
+        id: "bp1",
+        title: "Black Panther (2018)",
+        mins: 134,
+        safeAfterStage: 2,
+        tag: "Fan Favorite",
+        tagTone: "purple",
+        poster: "images/posters/bp1.jpg",
+        whyWatch: "Introduces Wakanda, T'Challa, Shuri, Okoye, and M'Baku — sets up the third act of Infinity War and Wakanda's return in Doomsday."
+      },
+      // Stage 3 — Safe After Infinity War
+      {
+        id: "amw",
+        title: "Ant-Man and the Wasp (2018)",
+        mins: 118,
+        safeAfterStage: 3,
+        tag: "Endgame Setup",
+        tagTone: "sky",
+        poster: "images/posters/amw.jpg",
+        whyWatch: "Lighthearted heist palate cleanser after Infinity War that introduces the Quantum Realm and leads directly into Endgame's premise."
+      },
+      {
+        id: "cm",
+        title: "Captain Marvel (2019)",
+        mins: 123,
+        safeAfterStage: 3,
+        tag: "Endgame Setup",
+        tagTone: "sky",
+        poster: "images/posters/cm.jpg",
+        whyWatch: "1990s origin story starring Carol Danvers and a young Nick Fury — answers who Fury paged at the end of Infinity War."
+      },
+      // Stage 4 — Safe After Endgame: Encore
+      {
+        id: "tb",
+        title: "Thunderbolts* (2025)",
+        mins: 127,
+        safeAfterStage: 4,
+        tag: "Doomsday Tie-In",
+        tagTone: "emerald",
+        poster: "images/posters/tb.jpg",
+        whyWatch: "Best bonus pick for Doomsday — introduces Yelena Belova, Bucky, Red Guardian, Sentry, and how the 'New Avengers' team came together."
+      },
+      {
+        id: "mom",
+        title: "Doctor Strange in the Multiverse of Madness (2022)",
+        mins: 126,
+        safeAfterStage: 4,
+        tag: "Doomsday Tie-In",
+        tagTone: "emerald",
+        poster: "images/posters/mom.jpg",
+        whyWatch: "Introduces multiverse 'incursions' (colliding universes) and continues Doctor Strange and Scarlet Witch's story."
+      },
+      {
+        id: "wf",
+        title: "Black Panther: Wakanda Forever (2022)",
+        mins: 161,
+        safeAfterStage: 4,
+        tag: "Doomsday Tie-In",
+        tagTone: "emerald",
+        poster: "images/posters/wf.jpg",
+        whyWatch: "Shuri takes on the Black Panther mantle and Wakanda faces Namor and the underwater kingdom of Talokan — both return in Doomsday."
+      },
+      {
+        id: "dpw",
+        title: "Deadpool & Wolverine (2024)",
+        mins: 128,
+        safeAfterStage: 4,
+        tag: "Doomsday Tie-In",
+        tagTone: "emerald",
+        poster: "images/posters/dpw.jpg",
+        whyWatch: "R-rated multiverse comedy featuring the TVA and classic Fox X-Men lore. Even better if watched after Loki Seasons 1 & 2!"
+      }
     ];
 
     const STORAGE_KEY = "nina_mcu_doomsday_state_v1";
@@ -858,6 +1056,7 @@
       activeTab: "briefing",
       charFilter: "all",
       charSearch: "",
+      soloFilter: "safe",
       faqSearch: "",
       openFaqIds: ["faq0_1"],
       watchedIds: ["ff", "im1"]
@@ -1027,6 +1226,34 @@
       }
     }
 
+    function openPosterModal(movieId) {
+      const item = WATCHLIST.find((x) => x.id === movieId) || SOLO_PICKS.find((x) => x.id === movieId);
+      if (!item || !item.poster) return;
+      const img = document.getElementById("photoModalImg");
+      img.src = item.poster;
+      img.alt = item.title;
+      document.getElementById("photoModalTitle").textContent = item.title;
+      const sub = item.core
+        ? item.day + " • " + formatMins(item.mins)
+        : formatMins(item.mins) + " • " + item.tag;
+      document.getElementById("photoModalActor").textContent = sub;
+      const statusEl = document.getElementById("photoModalStatus");
+      if (item.core) {
+        statusEl.textContent = state.watchedIds.includes(item.id) ? "Watched" : "Core Watchlist";
+        statusEl.className = "shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border " + getToneClasses(state.watchedIds.includes(item.id) ? "emerald" : "sky");
+      } else {
+        const isSafe = item.safeAfterStage <= state.unlockedStage;
+        statusEl.textContent = isSafe ? "Safe to Watch Now" : "Wait Until " + STAGES[item.safeAfterStage].shortName;
+        statusEl.className = "shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border " + getToneClasses(isSafe ? "emerald" : "amber");
+      }
+      const modal = document.getElementById("photoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
     function closePhotoModal() {
       const modal = document.getElementById("photoModal");
       modal.classList.add("hidden");
@@ -1083,12 +1310,20 @@
     }
 
     function renderTabs() {
+      const safeSoloCount = SOLO_PICKS.filter((m) => m.safeAfterStage <= state.unlockedStage).length;
+      const soloBadge = document.getElementById("soloSafeBadge");
+      if (soloBadge) {
+        soloBadge.textContent = String(safeSoloCount);
+        soloBadge.className = state.activeTab === "solo"
+          ? "px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-950/20 text-slate-950"
+          : "px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300";
+      }
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         const tab = btn.getAttribute("data-tab");
         if (tab === state.activeTab) {
-          btn.className = "tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition bg-emerald-500 text-slate-950 shadow-lg";
+          btn.className = "tab-btn flex-1 min-w-[112px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition bg-emerald-500 text-slate-950 shadow-lg";
         } else {
-          btn.className = "tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800/80";
+          btn.className = "tab-btn flex-1 min-w-[112px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800/80";
         }
       });
     }
@@ -1380,9 +1615,168 @@
       `;
     }
 
+    function renderSoloPicks() {
+      const safeItems = SOLO_PICKS.filter((m) => m.safeAfterStage <= state.unlockedStage);
+      const laterItems = SOLO_PICKS.filter((m) => m.safeAfterStage > state.unlockedStage);
+      const watchedSoloCount = SOLO_PICKS.filter((m) => state.watchedIds.includes(m.id)).length;
+
+      const filters = [
+        { id: "safe", label: "Safe Right Now (" + safeItems.length + ")" },
+        { id: "all", label: "All Solo Picks (" + SOLO_PICKS.length + ")" },
+        { id: "later", label: "Coming Later (" + laterItems.length + ")" }
+      ];
+
+      const visibleMovies = SOLO_PICKS.filter((m) => {
+        if (state.soloFilter === "safe") return m.safeAfterStage <= state.unlockedStage;
+        if (state.soloFilter === "later") return m.safeAfterStage > state.unlockedStage;
+        return true;
+      });
+
+      const renderSoloCard = (m) => {
+        const isSafe = m.safeAfterStage <= state.unlockedStage;
+        const checked = state.watchedIds.includes(m.id);
+        const unlockLabel = m.safeAfterStage === 0
+          ? "Safe Now"
+          : isSafe
+            ? "Safe Now"
+            : "Wait Until After " + STAGES[m.safeAfterStage].label;
+
+        return `
+          <article class="p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3.5 ${
+            checked
+              ? "bg-emerald-500/10 border-emerald-500/35"
+              : isSafe
+                ? "bg-slate-900/80 border-slate-800 hover:border-slate-600"
+                : "bg-slate-900/45 border-slate-800/70 opacity-80"
+          }">
+            <button
+              type="button"
+              data-poster-id="${m.id}"
+              aria-label="View poster for ${m.title}"
+              class="poster-photo-btn group relative w-16 h-24 sm:w-20 sm:h-[120px] shrink-0 rounded-xl overflow-hidden bg-slate-950 border ${
+                isSafe ? "border-slate-700 hover:border-emerald-400/70" : "border-slate-800"
+              } shadow-lg transition focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            >
+              <img
+                src="${m.poster}"
+                alt="${m.title}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover ${isSafe ? "group-hover:scale-105" : "grayscale-[35%]"} transition-transform duration-300"
+              />
+              ${!isSafe ? `
+                <span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-md bg-slate-950/85 text-amber-300 flex items-center justify-center border border-amber-500/30">
+                  <i data-lucide="lock" class="w-3 h-3"></i>
+                </span>
+              ` : ""}
+              <span class="absolute bottom-1 right-1 w-5 h-5 rounded-md bg-slate-950/75 text-slate-200 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              </span>
+            </button>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <h4 class="text-sm sm:text-base font-bold leading-snug ${checked ? "line-through text-slate-400" : "text-white"}">${m.title}</h4>
+                  <label class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer select-none ${checked ? "text-emerald-300" : "text-slate-400 hover:text-slate-200"}">
+                    <input
+                      type="checkbox"
+                      data-watch-id="${m.id}"
+                      ${checked ? "checked" : ""}
+                      class="watch-checkbox w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+                    />
+                    <span class="hidden sm:inline">${checked ? "Watched" : "Mark"}</span>
+                  </label>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getToneClasses(isSafe ? "emerald" : "amber")}">
+                    ${isSafe ? "✓ " : "🔒 "}${unlockLabel}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getToneClasses(m.tagTone)}">
+                    ${m.tag}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400">${formatMins(m.mins)}</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${m.whyWatch}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+
+      const groupedHtml = SOLO_STAGE_GROUPS.map((grp) => {
+        const items = visibleMovies.filter((m) => m.safeAfterStage === grp.stage);
+        if (items.length === 0) return "";
+        const isGroupSafe = grp.stage <= state.unlockedStage;
+        return `
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <div>
+                <h3 class="text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${isGroupSafe ? "text-emerald-400" : "text-amber-400"}">
+                  <i data-lucide="${isGroupSafe ? "shield-check" : "lock"}" class="w-4 h-4"></i>
+                  ${grp.title}
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">${grp.subtitle}</p>
+              </div>
+              <span class="text-xs font-semibold text-slate-400">${items.length} ${items.length === 1 ? "movie" : "movies"}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${items.map(renderSoloCard).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      return `
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Nina's Solo Picks</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Great MCU movies you can watch on your own outside the core lineup — automatically filtered by your Spoiler Shield (${STAGES[state.unlockedStage].shortName}).
+              </p>
+            </div>
+            <div class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+              <span>${watchedSoloCount} of ${SOLO_PICKS.length} solo picks watched</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${filters.map((f) => `
+              <button
+                type="button"
+                data-solo-filter="${f.id}"
+                class="solo-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  state.soloFilter === f.id
+                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/50"
+                    : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-white"
+                }"
+              >
+                ${f.label}
+              </button>
+            `).join("")}
+          </div>
+
+          ${visibleMovies.length === 0 ? `
+            <div class="p-8 text-center rounded-xl bg-slate-900/60 border border-slate-800 text-slate-400 text-sm">
+              Every single solo pick is now unlocked and safe to watch! Switch to <strong>Safe Right Now</strong> to see them all.
+            </div>
+          ` : `
+            <div class="space-y-6">
+              ${groupedHtml}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
     function renderSchedule() {
       const coreItems = WATCHLIST.filter((i) => i.core);
-      const bonusItems = WATCHLIST.filter((i) => !i.core);
+      const safeSoloItems = SOLO_PICKS.filter((m) => m.safeAfterStage <= state.unlockedStage);
+      const watchedSoloCount = SOLO_PICKS.filter((m) => state.watchedIds.includes(m.id)).length;
 
       const coreTotalMins = coreItems.reduce((sum, i) => sum + i.mins, 0);
       const coreWatchedMins = coreItems
@@ -1394,18 +1788,35 @@
       const renderRow = (item) => {
         const checked = state.watchedIds.includes(item.id);
         return `
-          <label class="flex items-start gap-3.5 p-3.5 rounded-xl border transition cursor-pointer ${
+          <div class="flex items-start gap-3.5 p-3 sm:p-3.5 rounded-xl border transition ${
             checked
               ? "bg-emerald-500/10 border-emerald-500/30"
               : "bg-slate-900/75 border-slate-800 hover:border-slate-600"
           }">
             <input
               type="checkbox"
+              id="watch_${item.id}"
               data-watch-id="${item.id}"
               ${checked ? "checked" : ""}
-              class="watch-checkbox mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer"
+              class="watch-checkbox mt-1.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0"
             />
-            <div class="flex-1 min-w-0">
+            ${item.poster ? `
+              <button
+                type="button"
+                data-poster-id="${item.id}"
+                aria-label="View poster for ${item.title}"
+                class="poster-photo-btn group relative w-11 h-16 sm:w-12 sm:h-[72px] shrink-0 rounded-lg overflow-hidden bg-slate-950 border border-slate-700 hover:border-emerald-400/70 shadow transition focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              >
+                <img
+                  src="${item.poster}"
+                  alt="${item.title}"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </button>
+            ` : ""}
+            <label for="watch_${item.id}" class="flex-1 min-w-0 cursor-pointer">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-sm sm:text-base font-bold ${checked ? "line-through text-slate-400" : "text-white"}">${item.title}</span>
                 <div class="flex items-center gap-2">
@@ -1414,8 +1825,8 @@
                 </div>
               </div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">${item.note}</p>
-            </div>
-          </label>
+            </label>
+          </div>
         `;
       };
 
@@ -1442,17 +1853,34 @@
           </div>
 
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-3">Core 9-Day Watchlist</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-3">Core 9-Day Watchlist (Watching Together)</h3>
             <div class="space-y-2.5">
               ${coreItems.map(renderRow).join("")}
             </div>
           </div>
 
-          <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3">Optional Bonus Picks (If You Have Extra Time)</h3>
-            <div class="space-y-2.5">
-              ${bonusItems.map(renderRow).join("")}
+          <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-emerald-500/10 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="flex -space-x-2 shrink-0">
+                ${safeSoloItems.slice(0, 4).map((m) => `
+                  <img src="${m.poster}" alt="${m.title}" loading="lazy" class="w-9 h-[54px] rounded-md object-cover border border-slate-700 shadow" />
+                `).join("")}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-bold text-white">Want to Watch Something On Your Own?</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  <strong class="text-emerald-300">${safeSoloItems.length} spoiler-safe movies</strong> ready right now (${watchedSoloCount} of ${SOLO_PICKS.length} solo picks watched).
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              id="jumpToSoloBtn"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-lg"
+            >
+              <span>Browse Solo Picks</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
           </div>
         </div>
       `;
@@ -1506,6 +1934,28 @@
           openPhotoModal(btn.getAttribute("data-photo-char"));
         });
       });
+
+      document.querySelectorAll(".poster-photo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openPosterModal(btn.getAttribute("data-poster-id"));
+        });
+      });
+
+      document.querySelectorAll(".solo-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.soloFilter = btn.getAttribute("data-solo-filter");
+          render();
+        });
+      });
+
+      const jumpToSoloBtn = document.getElementById("jumpToSoloBtn");
+      if (jumpToSoloBtn) {
+        jumpToSoloBtn.addEventListener("click", () => {
+          state.activeTab = "solo";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
 
       const faqSearch = document.getElementById("faqSearchInput");
       if (faqSearch) {
@@ -1561,6 +2011,8 @@
         main.innerHTML = renderBriefing();
       } else if (state.activeTab === "characters") {
         main.innerHTML = renderCharacters();
+      } else if (state.activeTab === "solo") {
+        main.innerHTML = renderSoloPicks();
       } else if (state.activeTab === "faq") {
         main.innerHTML = renderFaq();
       } else {
