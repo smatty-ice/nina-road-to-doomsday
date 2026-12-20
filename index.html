@@ -156,6 +156,30 @@
     </div>
   </div>
 
+  <!-- Character Photo Lightbox Modal -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full overflow-hidden border border-slate-700/80 shadow-2xl">
+      <div class="relative bg-slate-950/90 flex items-center justify-center p-3">
+        <img id="photoModalImg" src="" alt="" class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-xl" />
+        <button
+          id="photoModalCloseBtn"
+          type="button"
+          aria-label="Close photo"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/90 border border-slate-700 text-slate-200 hover:text-white hover:border-slate-500 flex items-center justify-center transition"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="photoModalTitle" class="text-base sm:text-lg font-bold text-white leading-snug"></h3>
+          <p id="photoModalActor" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
+        </div>
+        <span id="photoModalStatus" class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm font-medium text-emerald-200 shadow-2xl">
     <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
@@ -363,6 +387,8 @@
         faction: "avengers",
         debutStage: 0,
         accent: "amber",
+        photo: "images/characters/tony.jpg",
+        photoPos: "center 15%",
         statusByStage: {
           0: { label: "Active", tone: "emerald" },
           1: { label: "Active (Shaken)", tone: "emerald" },
@@ -387,6 +413,8 @@
         faction: "avengers",
         debutStage: 0,
         accent: "slate",
+        photo: "images/characters/fury.jpg",
+        photoPos: "center 8%",
         statusByStage: {
           0: { label: "Director of S.H.I.E.L.D.", tone: "sky" },
           1: { label: "Director of S.H.I.E.L.D.", tone: "sky" },
@@ -411,6 +439,8 @@
         faction: "multiverse",
         debutStage: 0,
         accent: "sky",
+        photo: "images/characters/f4.jpg",
+        photoPos: "center 22%",
         statusByStage: {
           0: { label: "Watched (First Steps)", tone: "sky" },
           1: { label: "Alternate Earth", tone: "sky" },
@@ -435,6 +465,8 @@
         faction: "avengers",
         debutStage: 1,
         accent: "sky",
+        photo: "images/characters/steve.jpg",
+        photoPos: "center 12%",
         statusByStage: {
           1: { label: "Team Leader", tone: "emerald" },
           2: { label: "Team Leader", tone: "emerald" },
@@ -457,6 +489,8 @@
         faction: "cosmic",
         debutStage: 1,
         accent: "sky",
+        photo: "images/characters/thor.jpg",
+        photoPos: "center 10%",
         statusByStage: {
           1: { label: "Asgardian Prince", tone: "emerald" },
           2: { label: "Cosmic Quest", tone: "amber" },
@@ -479,6 +513,8 @@
         faction: "multiverse",
         debutStage: 1,
         accent: "emerald",
+        photo: "images/characters/loki.jpg",
+        photoPos: "center 10%",
         statusByStage: {
           1: { label: "Prisoner in Asgard", tone: "amber" },
           2: { label: "Wildcard", tone: "amber" },
@@ -501,6 +537,8 @@
         faction: "avengers",
         debutStage: 1,
         accent: "emerald",
+        photo: "images/characters/bruce.jpg",
+        photoPos: "center 15%",
         statusByStage: {
           1: { label: "Active", tone: "emerald" },
           2: { label: "Missing in Space", tone: "amber" },
@@ -523,6 +561,8 @@
         faction: "avengers",
         debutStage: 1,
         accent: "rose",
+        photo: "images/characters/natasha.jpg",
+        photoPos: "center 10%",
         statusByStage: {
           1: { label: "Active", tone: "emerald" },
           2: { label: "Co-Leading Team", tone: "emerald" },
@@ -545,6 +585,8 @@
         faction: "cosmic",
         debutStage: 2,
         accent: "rose",
+        photo: "images/characters/wanda.jpg",
+        photoPos: "center 15%",
         statusByStage: {
           2: { label: "New Avenger", tone: "emerald" },
           3: { label: "Blipped", tone: "purple" },
@@ -565,6 +607,8 @@
         faction: "cosmic",
         debutStage: 2,
         accent: "amber",
+        photo: "images/characters/strange.jpg",
+        photoPos: "center 15%",
         statusByStage: {
           2: { label: "New Ally (Skipped Origin)", tone: "sky" },
           3: { label: "Blipped", tone: "purple" },
@@ -585,6 +629,8 @@
         faction: "avengers",
         debutStage: 2,
         accent: "rose",
+        photo: "images/characters/spiderman.jpg",
+        photoPos: "center 8%",
         statusByStage: {
           2: { label: "Tony's Protege", tone: "sky" },
           3: { label: "Blipped", tone: "purple" },
@@ -605,6 +651,8 @@
         faction: "multiverse",
         debutStage: 1,
         accent: "purple",
+        photo: "images/characters/thanos.jpg",
+        photoPos: "center 15%",
         statusByStage: {
           1: { label: "Shadow Threat", tone: "purple" },
           2: { label: "Making His Move", tone: "purple" },
@@ -623,10 +671,19 @@
       {
         id: "sam",
         name: "Sam Wilson / Captain America",
+        nameByStage: {
+          2: "Sam Wilson / Falcon",
+          4: "Sam Wilson / Captain America"
+        },
         actor: "Anthony Mackie",
         faction: "avengers",
         debutStage: 2,
         accent: "sky",
+        photoByStage: {
+          2: "images/characters/sam-falcon.jpg",
+          4: "images/characters/sam-cap.jpg"
+        },
+        photoPos: "center 15%",
         statusByStage: {
           2: { label: "Falcon (New Avenger)", tone: "emerald" },
           3: { label: "Blipped", tone: "purple" },
@@ -647,6 +704,8 @@
         faction: "avengers",
         debutStage: 5,
         accent: "amber",
+        photo: "images/characters/thunderbolts.jpg",
+        photoPos: "center 18%",
         statusByStage: {
           5: { label: "Active (Doomsday)", tone: "emerald" }
         },
@@ -661,6 +720,8 @@
         faction: "multiverse",
         debutStage: 5,
         accent: "sky",
+        photo: "images/characters/xmen.jpg",
+        photoPos: "center 25%",
         statusByStage: {
           5: { label: "Multiverse Crossover", tone: "emerald" }
         },
@@ -675,6 +736,8 @@
         faction: "multiverse",
         debutStage: 5,
         accent: "emerald",
+        photo: "images/characters/doom.jpg",
+        photoPos: "center 8%",
         statusByStage: {
           5: { label: "Main Villain (Doomsday)", tone: "rose" }
         },
@@ -921,6 +984,55 @@
       return map[tone] || map.slate;
     }
 
+    function getAccentBorderClasses(accent) {
+      const map = {
+        emerald: "border-emerald-500/35 group-hover:border-emerald-400/70",
+        sky: "border-sky-500/35 group-hover:border-sky-400/70",
+        amber: "border-amber-500/35 group-hover:border-amber-400/70",
+        purple: "border-purple-500/35 group-hover:border-purple-400/70",
+        rose: "border-rose-500/35 group-hover:border-rose-400/70",
+        slate: "border-slate-600/60 group-hover:border-slate-400/70"
+      };
+      return map[accent] || map.slate;
+    }
+
+    function getCharacterName(c, stage) {
+      return c.nameByStage ? (getLatestForStage(c.nameByStage, stage) || c.name) : c.name;
+    }
+
+    function getCharacterPhoto(c, stage) {
+      return c.photoByStage ? getLatestForStage(c.photoByStage, stage) : c.photo;
+    }
+
+    function openPhotoModal(charId) {
+      const c = CHARACTERS.find((x) => x.id === charId);
+      if (!c) return;
+      const photo = getCharacterPhoto(c, state.viewingStage);
+      if (!photo) return;
+      const displayName = getCharacterName(c, state.viewingStage);
+      const status = getLatestForStage(c.statusByStage, state.viewingStage);
+      const img = document.getElementById("photoModalImg");
+      img.src = photo;
+      img.alt = displayName;
+      document.getElementById("photoModalTitle").textContent = displayName;
+      document.getElementById("photoModalActor").textContent = c.actor;
+      const statusEl = document.getElementById("photoModalStatus");
+      statusEl.textContent = status.label;
+      statusEl.className = "shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border " + getToneClasses(status.tone);
+      const modal = document.getElementById("photoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById("photoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
     function renderStepper() {
       const container = document.getElementById("stageStepper");
       const badge = document.getElementById("spoilerShieldBadge");
@@ -1075,7 +1187,8 @@
       const filtered = unlockedChars.filter((c) => {
         const matchFaction = state.charFilter === "all" || c.faction === state.charFilter;
         const bio = (getLatestForStage(c.bioByStage, state.viewingStage) || "").toLowerCase();
-        const matchQuery = !q || c.name.toLowerCase().includes(q) || c.actor.toLowerCase().includes(q) || bio.includes(q);
+        const displayName = getCharacterName(c, state.viewingStage).toLowerCase();
+        const matchQuery = !q || displayName.includes(q) || c.actor.toLowerCase().includes(q) || bio.includes(q);
         return matchFaction && matchQuery;
       });
 
@@ -1132,18 +1245,42 @@
               ${filtered.map((c) => {
                 const status = getLatestForStage(c.statusByStage, state.viewingStage);
                 const bio = getLatestForStage(c.bioByStage, state.viewingStage);
+                const displayName = getCharacterName(c, state.viewingStage);
+                const photo = getCharacterPhoto(c, state.viewingStage);
                 const isNewlyUpdated = c.bioByStage[state.viewingStage] !== undefined && state.viewingStage > 0;
                 return `
                   <article class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-600 transition flex flex-col justify-between gap-3">
-                    <div>
-                      <div class="flex items-start justify-between gap-2 mb-1">
-                        <h3 class="text-base font-bold text-white leading-snug">${c.name}</h3>
-                        <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getToneClasses(status.tone)}">
-                          ${status.label}
-                        </span>
+                    <div class="flex items-start gap-3.5">
+                      ${photo ? `
+                        <button
+                          type="button"
+                          data-photo-char="${c.id}"
+                          aria-label="View larger photo of ${displayName}"
+                          class="char-photo-btn group relative w-20 h-24 sm:w-24 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-slate-950 border ${getAccentBorderClasses(c.accent)} shadow-lg transition focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                        >
+                          <img
+                            src="${photo}"
+                            alt="${displayName}"
+                            loading="lazy"
+                            decoding="async"
+                            style="object-position: ${c.photoPos || "center 15%"};"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <span class="absolute bottom-1 right-1 w-5 h-5 rounded-md bg-slate-950/75 text-slate-200 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                          </span>
+                        </button>
+                      ` : ""}
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2 mb-1 flex-wrap">
+                          <h3 class="text-base font-bold text-white leading-snug">${displayName}</h3>
+                          <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getToneClasses(status.tone)}">
+                            ${status.label}
+                          </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-2">${c.actor}</p>
+                        <p class="text-sm text-slate-200 leading-relaxed">${bio}</p>
                       </div>
-                      <p class="text-xs text-slate-400 mb-2.5">${c.actor}</p>
-                      <p class="text-sm text-slate-200 leading-relaxed">${bio}</p>
                     </div>
                     ${isNewlyUpdated ? `
                       <div class="pt-2 border-t border-slate-800/80 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
@@ -1364,6 +1501,12 @@
         });
       });
 
+      document.querySelectorAll(".char-photo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openPhotoModal(btn.getAttribute("data-photo-char"));
+        });
+      });
+
       const faqSearch = document.getElementById("faqSearchInput");
       if (faqSearch) {
         faqSearch.addEventListener("input", (e) => {
@@ -1471,6 +1614,14 @@
         modal.classList.remove("flex");
         render();
         showToast("Progress reset to Stage 0");
+      });
+
+      document.getElementById("photoModalCloseBtn").addEventListener("click", closePhotoModal);
+      document.getElementById("photoModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closePhotoModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePhotoModal();
       });
 
       render();
